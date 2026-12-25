@@ -21,7 +21,7 @@ members = [
 [workspace.package]
 version = "0.2.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 license = "Apache-2.0"
 repository = "https://github.com/VitalyVorobyev/i18n-harness"
 homepage = "https://vitalyvorobyev.github.io/i18n-harness/"
@@ -57,7 +57,7 @@ regex = "1"
 clap = { version = "4", features = ["derive"] }
 
 # Qt .ts adapter
-quick-xml = "0.38"
+quick-xml = "0.42"
 
 # HTTP client (sync, no async runtime; used by the ollama backend).
 # The `json` feature enables send_json / as_json helpers used by the
