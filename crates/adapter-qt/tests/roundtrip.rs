@@ -1056,3 +1056,37 @@ fn a_finished_message_left_finished_keeps_its_open_tag() {
         "{rendered}"
     );
 }
+
+/// A literal tab or line break inside an attribute value is legal XML and
+/// reads as a space (attribute-value normalization). Reading must not leak
+/// into writing: the file keeps its own bytes, with and without an edit.
+#[test]
+fn literal_whitespace_in_attributes_survives_the_round_trip() {
+    let dir = std::env::temp_dir().join(format!("i18n-attr-whitespace-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("attr.ts");
+    let src = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE TS>\n\
+        <TS version=\"2.1\" language=\"de\tDE\nAT\" sourcelanguage=\"en\">\n\
+        <context>\n    <name>Dlg</name>\n    <message id=\"save\tas\nfile\">\n\
+        <location filename=\"src/my\tdir/\nmain.cpp\" line=\"1\"/>\n\
+        <source>Save</source>\n\
+        <translation note=\"a\tb\nc\" type=\"unfinished\"></translation>\n    </message>\n\
+        </context>\n</TS>\n";
+    std::fs::write(&path, src).unwrap();
+    let catalog = extract(&path).expect("extract");
+    assert_eq!(catalog.language(), Some("de DE AT"));
+
+    let unchanged = render(&catalog, &[]).expect("render");
+    assert_eq!(std::str::from_utf8(&unchanged).unwrap(), src);
+
+    let mut units = catalog.units().to_vec();
+    units[0].target = Target::Singular {
+        text: Some("Speichern".into()),
+    };
+    let edited = render(&catalog, &units).expect("render edited");
+    assert_eq!(
+        std::str::from_utf8(&edited).unwrap(),
+        src.replace(" type=\"unfinished\"></", ">Speichern</"),
+    );
+    std::fs::remove_dir_all(&dir).ok();
+}
