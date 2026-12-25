@@ -436,21 +436,21 @@ pub fn read_targets(dir: &Path) -> Result<Vec<ManualResponse>, AgentBatchError> 
             Err(e) => {
                 // Try to distinguish "unknown kind" from "malformed JSON".
                 // Parse as a plain object to fish out the `kind` field.
-                if let Ok(v) = serde_json::from_str::<serde_json::Value>(trimmed) {
-                    if let Some(kind) = v.get("kind").and_then(|k| k.as_str()) {
-                        match kind {
-                            "singular" | "plural" | "skip" | "fail" => {
-                                return Err(AgentBatchError::MalformedTarget {
-                                    line: line_num,
-                                    msg: e.to_string(),
-                                });
-                            }
-                            other => {
-                                return Err(AgentBatchError::UnknownTargetKind {
-                                    line: line_num,
-                                    kind: other.to_owned(),
-                                });
-                            }
+                if let Ok(v) = serde_json::from_str::<serde_json::Value>(trimmed)
+                    && let Some(kind) = v.get("kind").and_then(|k| k.as_str())
+                {
+                    match kind {
+                        "singular" | "plural" | "skip" | "fail" => {
+                            return Err(AgentBatchError::MalformedTarget {
+                                line: line_num,
+                                msg: e.to_string(),
+                            });
+                        }
+                        other => {
+                            return Err(AgentBatchError::UnknownTargetKind {
+                                line: line_num,
+                                kind: other.to_owned(),
+                            });
                         }
                     }
                 }

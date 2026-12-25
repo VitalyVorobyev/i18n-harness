@@ -585,10 +585,10 @@ fn parse_v2_response(body: &str, expected: ExpectedShape) -> TranslationOutcome 
         if !flags.contains(&entry.kind) {
             flags.push(entry.kind);
         }
-        if let Some(note) = entry.note {
-            if !note.is_empty() {
-                flag_notes.insert(entry.kind, note);
-            }
+        if let Some(note) = entry.note
+            && !note.is_empty()
+        {
+            flag_notes.insert(entry.kind, note);
         }
     }
 

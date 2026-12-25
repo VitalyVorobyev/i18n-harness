@@ -638,10 +638,10 @@ fn keyword_prefix_len(line: &str, keyword: &str) -> usize {
     let trimmed = line.trim_start();
     debug_assert!(trimmed.starts_with(keyword));
     let after = &trimmed[keyword.len()..];
-    if let Some(rest) = after.strip_prefix('[') {
-        if let Some(end) = rest.find(']') {
-            return keyword.len() + 1 + end + 1;
-        }
+    if let Some(rest) = after.strip_prefix('[')
+        && let Some(end) = rest.find(']')
+    {
+        return keyword.len() + 1 + end + 1;
     }
     keyword.len()
 }

@@ -451,10 +451,10 @@ fn gate(args: GateArgs) -> Result<()> {
             clean += 1;
             continue;
         }
-        if let Some(w) = writer.as_ref() {
-            if let Err(e) = w.record_report(report) {
-                eprintln!("warning: failed to write metrics line: {e}");
-            }
+        if let Some(w) = writer.as_ref()
+            && let Err(e) = w.record_report(report)
+        {
+            eprintln!("warning: failed to write metrics line: {e}");
         }
         for finding in &report.findings {
             match finding.flag.severity() {
@@ -2014,11 +2014,11 @@ fn split_remainder(args: SplitRemainderArgs) -> Result<()> {
     let keep = writable_untranslated_ids(catalog.as_ref());
     let count = keep.len();
 
-    if let Some(parent) = args.out.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)
-                .with_context(|| format!("create dirs {}", parent.display()))?;
-        }
+    if let Some(parent) = args.out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(parent)
+            .with_context(|| format!("create dirs {}", parent.display()))?;
     }
 
     let bytes = catalog
@@ -2069,11 +2069,11 @@ fn merge(args: MergeArgs) -> Result<()> {
         ReuseError::UnknownLocale(id) => anyhow!("unknown locale: {id}"),
     })?;
 
-    if let Some(parent) = args.out.parent() {
-        if !parent.as_os_str().is_empty() {
-            std::fs::create_dir_all(parent)
-                .with_context(|| format!("create dirs {}", parent.display()))?;
-        }
+    if let Some(parent) = args.out.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        std::fs::create_dir_all(parent)
+            .with_context(|| format!("create dirs {}", parent.display()))?;
     }
 
     outcome
