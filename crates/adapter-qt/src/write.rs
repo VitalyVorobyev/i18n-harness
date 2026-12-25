@@ -228,15 +228,14 @@ fn plan_edits_for_unit(
         && ep.original_state.is_writable()
         && promote_to_finished
         && candidate.state != UnitState::Proposed
+        && let Some(attr) = ep.type_attr.as_ref()
     {
-        if let Some(attr) = ep.type_attr.as_ref() {
-            // Rewrite the open tag to strip `type="unfinished"`.
-            edits.push(Edit {
-                start: ep.translation_open_tag.0,
-                end: ep.translation_open_tag.1,
-                replacement: rebuild_open_tag_without_type(source, ep, attr),
-            });
-        }
+        // Rewrite the open tag to strip `type="unfinished"`.
+        edits.push(Edit {
+            start: ep.translation_open_tag.0,
+            end: ep.translation_open_tag.1,
+            replacement: rebuild_open_tag_without_type(source, ep, attr),
+        });
     }
     if needs_unfinished_mark {
         edits.push(Edit {
