@@ -57,7 +57,7 @@ regex = "1"
 clap = { version = "4", features = ["derive"] }
 
 # Qt .ts adapter
-quick-xml = "0.42"
+quick-xml = "0.41"
 
 # HTTP client (sync, no async runtime; used by the ollama backend).
 # The `json` feature enables send_json / as_json helpers used by the
