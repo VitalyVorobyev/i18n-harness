@@ -9,9 +9,9 @@ use i18n_harness_core::{
     Placeholder, PlaceholderKind, Provenance, Target, Unit, UnitContext, UnitId, UnitState,
     compute_source_hash,
 };
-use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::QName;
+use quick_xml::{Reader, XmlVersion};
 
 use crate::catalog::{Catalog, ContextSpan, EditPoint, TypeAttr};
 use crate::error::ExtractError;
@@ -653,7 +653,7 @@ fn attr_value(e: &BytesStart<'_>, name: &[u8]) -> Result<Option<String>, ParseEr
     for attr in e.attributes() {
         let attr = attr?;
         if attr.key.as_ref() == name {
-            let decoded = attr.unescape_value()?;
+            let decoded = attr.normalized_value(XmlVersion::Implicit1_0)?;
             return Ok(Some(decoded.into_owned()));
         }
     }
@@ -675,7 +675,7 @@ fn parse_type_attr(
     for attr in e.attributes() {
         let attr = attr?;
         if attr.key.as_ref() == b"type" {
-            let decoded = attr.unescape_value()?;
+            let decoded = attr.normalized_value(XmlVersion::Implicit1_0)?;
             found_value = Some(decoded.into_owned());
             break;
         }

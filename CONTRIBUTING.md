@@ -19,7 +19,7 @@ and roadmap labels belong in the contributor and maintainer pages.
 
 ## Build and test
 
-You need Rust 1.85 or newer, [Bun](https://bun.sh) 1.3 for the desktop
+You need Rust 1.88 or newer, [Bun](https://bun.sh) 1.3 for the desktop
 app, and on Linux the WebKitGTK development packages. Details are in
 [Building and testing](docs/contributing/building.md).
 

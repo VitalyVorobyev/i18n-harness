@@ -335,20 +335,20 @@ impl CorrectionStore {
 
 /// Returns `true` if `correction` matches every active field of `filter`.
 fn filter_matches(correction: &Correction, filter: &CorrectionFilter) -> bool {
-    if let Some(ref cat) = filter.catalog {
-        if &correction.catalog != cat {
-            return false;
-        }
+    if let Some(ref cat) = filter.catalog
+        && &correction.catalog != cat
+    {
+        return false;
     }
-    if let Some(ref loc) = filter.locale {
-        if &correction.locale != loc {
-            return false;
-        }
+    if let Some(ref loc) = filter.locale
+        && &correction.locale != loc
+    {
+        return false;
     }
-    if let Some(ref uid) = filter.unit_id {
-        if &correction.unit_id != uid {
-            return false;
-        }
+    if let Some(ref uid) = filter.unit_id
+        && &correction.unit_id != uid
+    {
+        return false;
     }
     if let Some(ref since) = filter.since {
         // RFC 3339 with microsecond precision sorts lexicographically.

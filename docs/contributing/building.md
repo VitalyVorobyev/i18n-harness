@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Rust** 1.85 or newer (the workspace uses edition 2024), with
+- **Rust** 1.88 or newer (the workspace uses edition 2024), with
   `rustfmt` and `clippy`.
 - **Bun** 1.3 for the desktop app's front end (`ui/`). Use Bun, not npm:
   the lockfile is `ui/bun.lock`.
